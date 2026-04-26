@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Une page d'inscription </title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      body {
+        font-family: Arial, Sans-Serif;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        background: linear-gradient(135deg, black, purple);
+        height: 100vh;
+      }
+      .form-container {
+        width: 400px;
+        padding: 50px;
+        border-radius: 16px;
+        box-shadow: 1px 4px 20px rgba(0,0,0,0.1);
+        text-align: center;
+        z-index: 5;
+      }
+      h1 {
+        text-align: center;
+        color: white;
+        margin-bottom: 30px;
+        font-weight: 600;
+        font-size: 32px;
+      }
+      .input-group {
+        text-align: left;
+        margin-bottom: 20px;
+        position: relative;
+      }
+      input {
+        width: 100%;
+        padding: 16px 12px 18px 12px;
+        margin: 15px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        transition: border-color 0.3s;
+        box-sizing: border-box;
+      }
+      input:focus {
+        border-color: #1a73e8;
+        box-shadow: 0 0 4px rgba(26,115,232,0.4);
+      }
+      .input-group i {
+        position: absolute;
+        top: 60%;
+        right: 12px;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: grey;
+      }
+      label {
+        font-size: 14px;
+        color: white;
+        display: block;
+        margin-bottom: 6px;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #007BFF;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 15px;
+      }
+      button:hover {
+        background: #1558b0;
+      }
+      .switch {
+        margin-top: 25px;
+        font-size: 14px;
+        color: white;
+      }
+      .switch a {
+        color: #2575fc;
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: bold;
+      } 
+      .error {
+        color: red;
+        font-size: 14px;
+        margin-top: -15px;
+        margin-bottom: 10px;
+      }
+      .sky { 
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  animation: skyZoom 20s infinite ease-in-out;
+}
+.star { 
+  position: absolute;
+  background: gold;
+  border-radius: 50%;
+  opacity: 0.5;
+  box-shadow: 0 0 6px rgba(255,255,255,0.6);
+  animation-name: twinkle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  width: 2px;
+  height: 2px;
+}
+@keyframes twinkle {
+  0% { opacity:0.3; transform: scale(0.9); }
+  25% {opacity: 0.8; transform: scale(1.2)}
+  50% { opacity: 1; transform: scale(1.5); }
+  75% {opacity: 0.4; transform: scale(1)}
+  100% { opacity: 0.3; transform: scale(0.7); }
+}
+    </style>
+  </head>
+  <body>
+    <div class="form-container"> <h1 id="form-title">Bienvenue sur U-Connect !</h1>
+    <form id="form">
+      <div class="input-group">
+        <label for="username"> Nom d'utilisateur </label>
+      <input type="text" id="username" placeholder="Entrer votre nom d'utilisateur" required> </div>
+     <div class="input-group" id="email-group"> 
+     <label for="email"> Adresse email</label>
+     <input type="email" id="email" placeholder="Entrer votre adresse email" required> </div>
+     <div class="input-group">
+       <label for="password"> Mot de passe </label>
+     <input type="password" id="password" placeholder="Entrer votre mot de passe" required>
+     <i class="fa-solid fa-eye eye"
+     onclick="togglePassword('password', this)"></i>
+     </div>
+     <div class="input-group" id="confirm-group"> <label for="confirm-password"> Confirmer le mot de passe</label>
+     <input type="password" id="confirm-password" placeholder="Confirmer le mot de passe" required> 
+      <i class="fa-solid fa-eye eye" onclick="togglePassword('confirm-password', this)"></i>
+     </div>
+     <p class="error" id="error-msg" style="display:none;"> Mot de passe incorrect </p>
+      <button type="submit" id="btn-text"> S'inscrire</button>
+    </form>
+    <div class="switch"> <span id="switch-text"> Vous avez déjà un compte ? </span> <br> <a id="toggle-link"> Se connecter</a> 
+    </div> 
+    </div>
+      <div class="sky" id="sky"></div>
+    <script>
+      const formTitle =
+      document.getElementById("form-title");
+      const form =
+      document.getElementById("form");
+      const toggleLink =
+      document.getElementById("toggle-link");
+      const emailGroup =
+      document.getElementById("email-group");
+      const confirmGroup =
+      document.getElementById("confirm-group");
+      const errorMsg =
+      document.getElementById("error-msg");
+      const btnText =
+      document.getElementById("btn-text");
+      const switchText =
+      document.getElementById("switch-text");
+      let isLogin = false;
+      toggleLink.addEventListener("click", () => {
+        isLogin = !isLogin;
+        errorMsg.style.display="none";
+        if (isLogin) {
+          formTitle.textContent = "Connexion";
+        emailGroup.style.display = "none";
+        confirmGroup.style.display = "none";
+        document.getElementById("email").required = false ;
+        document.getElementById("confirm-password").required = false;
+        btnText.textContent = "Se connecter";
+        switchText.textContent = "Vous n'avez pas de compte ?";
+        toggleLink.textContent = "S'inscrire";
+        } else {
+          formTitle.textContent = "Inscription";
+          document.getElementById("email").style.display = "block";
+          emailGroup.style.display = "block";
+          confirmGroup.style.display = "block";
+          document.getElementById("email").required = true ;
+        document.getElementById("confirm-password").required = true;
+          toggleLink.textContent = "Se connecter";
+          btnText.textContent = "S'inscrire";
+          switchText.textContent = "Vous avez déjà un compte ?";
+        }
+      });
+      form.addEventListener("submit", (e) => { e.preventDefault();
+          const pass = document.getElementById("password").value;
+          const confirm = document.getElementById("confirm-password").value;
+          if (!isLogin && pass !== confirm) {
+            errorMsg.style.display = "block"; return;
+          } 
+            const username = 
+            document.getElementById("username").value;
+            localStorage.setItem("username", username);
+            alert("Succès ! Attendez...")
+            window.location.href="./page_2-Txt_07.html";
+          });
+      function togglePassword(inputId, iconElement) {
+        const input =
+        document.getElementById(inputId);
+        if (input.type === "password") {
+          input.type = "text";
+          iconElement.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+          input.type = "password";
+          iconElement.classList.replace("fa-eye-slash", "fa-eye");
+        }
+      }
+      const sky=
+document.getElementById ('sky');
+const starCount= 50;
+const colors = ['gold', 'deepskyblue'];
+for (let i = 0; i < starCount; i++) {
+  const s= document.createElement('span');
+  s.className='star';
+  const size= Math.random() *3 + 1; 
+  s.style.width= size + 'px';
+  s.style.height= size + 'px';
+  s.style.left= Math.random() * 100 + '%';
+  s.style.top= Math.random() * 100 + '%';
+  s.style.animationDuration= (Math.random() * 2 + 1) + 's';
+  s.style.animationDelay= Math.random() * 5 + 's';
+  s.style.background= colors[Math.floor(Math.random() * colors.length)];
+  sky.appendChild(s);
+}
+console.log('Script chargé — vérifie la console si quelque chose ne fonctionne pas.'); 
+document.body.addEventListener('mouseenter', () => {
+  document.querySelectorAll('.star').forEach(s => s.style.background = 'deepskyblue');
+});
+document.body.addEventListener('mouseleave', () => {
+  document.querySelectorAll('.star').forEach(s => s.style.background = 'gold');
+});
+    </script>
+  </body>
+</html>
